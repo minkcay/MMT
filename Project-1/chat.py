@@ -507,8 +507,7 @@ def main():
     threading.Thread(target=tcp_acceptor, args=(server,), daemon=True).start()
 
 
-    session = PromptSession("> ", erase_when_done=True,
-                           bottom_toolbar=toolbar, refresh_interval=0.2)
+    session = PromptSession("> ", erase_when_done=True, bottom_toolbar=toolbar, refresh_interval=0.2)
     try:
         with patch_stdout():
             print(f"[*] {NAME} | TCP port {TCP_PORT} | UDP port {UDP_PORT}")
