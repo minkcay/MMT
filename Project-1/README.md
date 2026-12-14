@@ -1,4 +1,4 @@
-# LAN Chat & File Sharing (Python Socket)
+# LAN Chat & File Sharing (Socket)
 
 ## Install
 
@@ -109,7 +109,6 @@ Chạy nhiều bản trên một máy thì bắt gói trên card **loopback** (`
 
 ```
 chat.py     toàn bộ chương trình (UDP discovery, TCP chat, gửi file, giao diện)
-README.md   tài liệu này
 downloads/  file nhận được, chia theo tên người dùng (tự tạo)
 ```
 
