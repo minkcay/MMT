@@ -508,7 +508,7 @@ def main():
 
 
     session = PromptSession("> ", erase_when_done=True,
-                           bottom_toolbar=toolbar, refresh_3=0.2)
+                           bottom_toolbar=toolbar, refresh_interval=0.2)
     try:
         with patch_stdout():
             print(f"[*] {NAME} | TCP port {TCP_PORT} | UDP port {UDP_PORT}")
