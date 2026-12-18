@@ -6,6 +6,12 @@ Yêu cầu: **Python 3.8 trở lên**.
 
 ```bash
 pip install prompt_toolkit
+pip install psutil
+```
+Nếu không được thì 
+```bash
+py/python -m pip install prompt_toolkit
+py/python -m pip install psutil
 ```
 
 Chạy trên Windows, macOS và Linux. Không cần cài gì khác.
@@ -93,31 +99,21 @@ Mở 3 terminal và chạy ba lệnh ở mục trên (Quan 5001, Minh 5002, Huy 
 Chạy nhiều bản trên một máy thì bắt gói trên card **loopback** (`lo` trên Linux, *Npcap Loopback Adapter* trên Windows).
 
 - Bộ lọc `udp.port == 9999`: thấy gói `HELLO|<tên>|<tcp_port>|<status>` lặp lại mỗi 3 giây.
-- Bộ lọc `tcp.port == 5001`, chuột phải chọn *Follow → TCP Stream*: thấy `CHAT|...`, `MSG|...`, và với kết nối gửi file là `FILE|...` rồi dữ liệu và `OK`.
+- Bộ lọc `tcp.port == 5000` (mặc định), chuột phải chọn *Follow → TCP Stream*: thấy `CHAT|...`, `MSG|...`, và với kết nối gửi file là `FILE|...` rồi dữ liệu và `OK`.
 
 ## Xử lý sự cố
 
-| Triệu chứng | Nguyên nhân hay gặp và cách xử lý |
+| Lỗi | Nguyên nhân hay gặp và cách xử lý |
 | --- | --- |
-| `ModuleNotFoundError: prompt_toolkit` | Chưa cài thư viện: `pip install prompt_toolkit` |
+| `ModuleNotFoundError: prompt_toolkit` | Chưa cài thư viện: `pip install prompt_toolkit`, tương tự cho `psutil` |
 | `/list` không thấy ai (khác máy) | Hai máy khác mạng/subnet; Wi-Fi bật chế độ cô lập thiết bị (AP isolation); đang bật VPN; tường lửa chặn UDP 9999 |
 | `/list` không thấy ai (cùng máy) | Hai bản trùng `--name`, hoặc chưa đợi đủ 3 giây |
 | `Không mở được cổng TCP` | Cổng đang bị chương trình khác dùng, đổi `--port` |
 | `/chat` báo không kết nối được | Tường lửa chặn cổng TCP của máy kia; hoặc người đó vừa thoát |
 
-## Cấu trúc và giao thức
+## Cấu trúc
 
 ```
 chat.py     toàn bộ chương trình (UDP discovery, TCP chat, gửi file, giao diện)
-downloads/  file nhận được, chia theo tên người dùng (tự tạo)
+downloads/  file nhận được, chia theo tên người dùng (chương trình tự tạo)
 ```
-
-```
-UDP  HELLO|<tên>|<tcp_port>|<status>                          mỗi 3 giây, hết 10 giây không nghe = offline
-TCP  CHAT|<tên>\n                                             gói đầu của kết nối chat
-     MSG|<độ dài>\n<nội dung UTF-8>                            một tin nhắn
-     FILE|<tên người gửi>|<kích thước>|<tên file>\n<dữ liệu>   kết nối riêng cho mỗi file
-     OK\n                                                     bên nhận báo đã lưu xong file
-```
-
-Đóng chat không có gói riêng: bên nào đóng socket thì bên kia đọc được dữ liệu rỗng (EOF).
